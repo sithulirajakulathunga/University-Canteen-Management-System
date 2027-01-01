@@ -1,6 +1,6 @@
-const mysql =  require("mysql");
+const mysql =  require("mysql2");
 const connection =
-mysql.createConnection({
+mysql.createPool({
     host:process.env.DB_HOST|| "localhost",
     user:process.env.DB_USER|| "root",
     password:process.env.DB_PASSWORD||"",
@@ -8,7 +8,7 @@ mysql.createConnection({
     waitForConnections: true,
     queueLimit:0
 });
-connection.getConnection((error) =>{
+connection.getConnection((error,conn) =>{
     if(error){
         console.log("Database onnection failed:",error.message );
         return;
